@@ -1,63 +1,65 @@
-# Hi, I'm João Gabriel Furlan 👋
+![João Gabriel Furlan — Full-Stack Engineer · Payments, data and developer tools](assets/furlan.svg)
 
-**Full-Stack & Systems Engineer · TypeScript, Python, Rust, Go, PostgreSQL** — building high-reliability fintech backends, LLM features in production, and contributing to open-source developer tooling.
+[Work](#work) · [Open source](#open-source) · [Personal projects](#personal-projects) · [LinkedIn](https://www.linkedin.com/in/jgfurlan) · [Email](mailto:joaogfurlan@hotmail.co.uk)
 
-📍 Brazil (UTC-3, full overlap with US Eastern) · Fluent English (C1/C2) · Open to remote contract and full-time roles with US/Canadian/European teams.
+I started writing software in a diagnostics lab. A missing report could look like a month with no activity. Today I work on payments, where a timeout can look like a failed transfer. **In both cases, the difference changes what someone does next.**
 
-Currently a Full-Stack Engineer at **Hubib SuperApp (Nexus Financial Solutions)**, a fintech combining digital banking (Pix), crypto hot wallets, and AI-driven automation.
+**Full-Stack Software Engineer** · TypeScript, Node.js, PostgreSQL and React
 
----
+**Fluent English (C1/C2)** · Remote from Brazil (UTC−3) · 9 am–6 pm São Paulo, overlapping US Eastern business hours.
 
-## What I Build & Scale
+![2 Warp PRs merged · 4 locales shipped · 11 years in lab operations](assets/work.svg)
 
-- **Financial Integrity & Idempotency** — Multi-stage money movement that doesn't double-count: idempotent deposits, withdrawals, and dispute flows using PostgreSQL unique constraints and row-level locks (`SELECT FOR UPDATE` via Prisma `$transaction`).
-- **Crypto & Web3 Infrastructure** — BIP-32/BIP-44 HD deposit address derivation and automated hot-wallet sweeping on Polygon PoS (NestJS, Ethers.js v6).
-- **Production AI & LLM Systems** — Production pipelines using Anthropic Claude & OpenAI APIs: strict Zod-validated structured outputs, prompt-injection guardrails, deterministic fallback chains, and fail-closed security.
-- **Database Migrations & Reliability** — Resilient schema lifecycle management: transitioned unmanaged staging databases into strict Prisma migrations via reproducible container diffs, rollback checkpoints, and zero-loss schema baselines.
-- **Data Engineering & Automation** — 11 years in operations at a clinical diagnostics laboratory, automating end-to-end data analysis and building supply-chain prediction pipelines on ERP data (Python, FastAPI, SQL, scikit-learn, web scraping).
+## Work
 
----
+### TCR Finance · Cross-border payments
 
-## Open Source Contributions
+**Full-Stack Software Engineer · Nov 2026 – present**
 
-I actively contribute to performance-critical systems, AI developer tools, and cloud-native infrastructure:
+I build backend services for international payments and liquidity operations with TypeScript, Node.js and PostgreSQL. The platform supports Pix and SWIFT for payments, and USDT and USDC for stablecoin liquidity.
 
-- 🦀 **[warpdotdev/warp](https://github.com/warpdotdev/warp)** (Rust)
-  - **[PR #12380](https://github.com/warpdotdev/warp/pull/12380)** *(Merged)* — Added native Antigravity CLI support to Warp terminal (agent detection, command classification, telemetry; closes [#11368](https://github.com/warpdotdev/warp/issues/11368)).
-  - **[PR #16374](https://github.com/warpdotdev/warp/pull/16374)** *(In Review)* — Fixed false-positive secret redaction warnings in MCP server configuration pages (fixes [#13300](https://github.com/warpdotdev/warp/issues/13300)).
-  - **[PR #16373](https://github.com/warpdotdev/warp/pull/16373)** *(In Review)* — Implemented Antigravity CLI session listener and rich delayed-enter submit strategy.
+### Hubib SuperApp · Marketplace and banking
 
-- 🌐 **[browser-use/browser-use](https://github.com/browser-use/browser-use)** (Python)
-  - **[PR #6013](https://github.com/browser-use/browser-use/pull/6013)** *(In Review)* — Eliminated zero-width atomic blocks on trailing newlines in DOM markdown extractor with full regression test coverage (fixes [#6003](https://github.com/browser-use/browser-use/issues/6003)).
+**Full-Stack Software Engineer · Aug – Nov 2026 · Contract**
 
-- 🐹 **[open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector)** (Go)
-  - Active contributor to the cloud-native collector and CNCF telemetry pipelines.
+**What if the provider times out after sending the money?** For marketplace shipping payouts, I reserved the payment before calling the provider. A timeout left the order pending for reconciliation. Only a confirmed refusal released it for another attempt.
 
-- 📦 **[e2b-dev/E2B](https://github.com/e2b-dev/E2B)** (TypeScript)
-  - Stream chunking and multi-byte UTF-8 character preservation in `@e2b/code-interpreter` (addressing [#1944](https://github.com/e2b-dev/E2B/issues/1944)).
+![Pix shipping: reserve per order, send once, reconcile a timeout and release only on confirmed refusal](assets/payout.svg)
 
----
+For checkout debits, I paired a PostgreSQL advisory lock per order with partial unique indexes. I tested retries and expired locks locally and in staging, before launch.
 
-## Technical Stack
+**From API to admin screen**
 
-| Area | Technologies |
-|---|---|
-| **Languages** | TypeScript, Python, Rust, Go, SQL |
-| **Backend & APIs** | Node.js (Fastify, NestJS), Python (FastAPI), REST, gRPC, Webhooks |
-| **Databases & Storage** | PostgreSQL, Prisma, Redis, S3 / Backblaze B2 |
-| **AI & LLM Ops** | Anthropic Claude SDK, OpenAI API, Structured Outputs (Zod), Agentic Workflows (Browser-Use, LangGraph), RAG |
-| **Frontend** | React, Vite, Tailwind CSS |
-| **DevOps & Tooling** | Docker, Git/GitHub Actions, Linux/macOS, Vitest, Jest |
+- **Translation and publishing.** I built the first pop-up translator with the Claude SDK and Zod. The tool returned suggestions for human review across four locales. Edits paused live content. The team later moved translation to an internal worker.
+- **Regulatory reporting.** I built the report engine, month-end balance snapshot and admin screen for Brazilian crypto-asset declarations. A missing exchange rate blocked export instead of turning into a made-up price.
+- **Operations.** I added card metrics and an upgrade funnel to the back office. For a leadership report sent six times a day, I built the cash and coverage section so missing inputs stayed visible instead of becoming zeros.
 
----
+### Laboratório Furlan · Data and automation
 
-## Off the Clock
+**11 years in operations · Data work since 2019**
 
-Cat dad (Billy and Garfield) 🐱 · Guitarist 🎸 · Poker & Chess ♟️ · Football ⚽
+I turned ERP exports into a versioned DuckDB warehouse. Each report has a record of its source files, and the dashboard reads only approved versions. Teams can review monthly changes by volume, exam mix and price, even offline.
 
----
+![Lab reporting pipeline: ERP extracts, DuckDB, quality checks, offline dashboard and PDF](assets/lab.svg)
 
-<p align="left">
-  <a href="https://linkedin.com/in/jgfurlan"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:joaogfurlan@hotmail.co.uk"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+## Open source
+
+**Warp · Rust · Two merged pull requests**
+
+- [Recognize Antigravity CLI sessions](https://github.com/warpdotdev/warp/pull/12380) — I added agent detection, command classification and branding for agy.
+- [Handle session events and multiline prompts](https://github.com/warpdotdev/warp/pull/16373) — I mapped task and input events, then delayed Enter so the terminal could receive the full prompt first.
+
+**Other patches I submitted**
+
+- [Infisical · Webhook paths](https://github.com/Infisical/infisical/pull/8540) — Clarified the difference between matching the root and matching subfolders, with tests for both.
+- [Firstmate · Agent names](https://github.com/kunchenguid/firstmate/pull/8980) — Reproduced blank sidebar rows and proposed a fix that shows agent names even without task metadata.
+
+## Personal projects
+
+- **[gemini-axi](https://github.com/jgfurlan/gemini-axi) · Rust** — A CLI for Gemini chat, Deep Research and custom Gems. It uses a signed-in Chrome session and separates machine-readable output from progress messages.
+- **[TerraPulse](https://github.com/jgfurlan/terrapulse) · TypeScript and Python** — A geospatial prototype with an interactive Next.js map, sample markers and a [FastAPI alerts endpoint](https://github.com/jgfurlan/terrapulse/blob/main/backend/main.py) backed by PostGIS.
+- **[JOVI Flow](https://github.com/jgfurlan/JOVI-Flow-FIAP-2026/blob/8f4ef3d90498f763fc6eb16933f098f369fada98/src/poc/js/app.js) · JavaScript** — A FIAP camera prototype with live and demo modes. The gallery stores photos locally in IndexedDB.
+
+**How I work** · I use Claude Code and Codex for implementation. I write the acceptance criteria, reproduce failures, review the diff and verify the result.
+
+[Connect on LinkedIn](https://www.linkedin.com/in/jgfurlan) · [Send me an email](mailto:joaogfurlan@hotmail.co.uk)
